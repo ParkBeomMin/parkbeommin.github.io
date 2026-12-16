@@ -258,7 +258,7 @@ const canonicalURL = new URL(localePath(lang, path), Astro.site);
     --space-3xl: 4rem;
     
     /* Layout */
-    --content-max-width: 1136px;
+    --content-max-width: 1232px;
     --prose-max-width: 720px;
     --header-height: 64px;
     
@@ -289,6 +289,12 @@ const canonicalURL = new URL(localePath(lang, path), Astro.site);
   .google-auto-placed,
   .google-auto-placed ins.adsbygoogle {
     max-width: 100%;
+  }
+
+  /* Google fixes wide ads at 1200px, so centre them in narrower columns */
+  .google-auto-placed ins.adsbygoogle > div {
+    left: 50%;
+    transform: translateX(-50%);
   }
 
   /* Skip link for accessibility */
