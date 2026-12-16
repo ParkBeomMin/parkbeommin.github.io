@@ -3,6 +3,7 @@ title: "BOJ 11052[백준 11052]"
 description: "1. 카드는 카드팩의 형태로만 구매할 수 있다."
 publishedAt: 2019-06-20T02:42:00.000Z
 type: article
+category: algorithm
 tags: ["algorithm","baekjoon","dynamic-programming"]
 featured: false
 draft: false

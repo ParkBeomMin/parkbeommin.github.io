@@ -3,6 +3,7 @@ title: "코틀린 특징"
 description: "2017 구글 I/O에서 정식으로 안드로이드 개발 언어로 추가되었습니다. JVM 위에서 동작하며 자바와 100% 호환됩니다."
 publishedAt: 2019-06-19T09:42:00.000Z
 type: article
+category: app
 tags: ["android","kotlin"]
 featured: false
 draft: false

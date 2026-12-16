@@ -3,6 +3,7 @@ title: "BOJ 2193[백준 2193]"
 description: "- N일 때, 이친수의 갯수의 규칙을 찾는다."
 publishedAt: 2019-06-22T16:27:00.000Z
 type: article
+category: algorithm
 tags: ["algorithm","baekjoon","dynamic-programming"]
 featured: false
 draft: false

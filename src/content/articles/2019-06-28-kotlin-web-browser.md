@@ -3,6 +3,7 @@ title: "안드로이드 코틀린 개발하기 - WebBrowser"
 description: "Anko라이브러리를 사용하기 위해서 아래와 같이 코드를 삽입해줍니다."
 publishedAt: 2019-06-27T16:19:00.000Z
 type: article
+category: app
 tags: ["android","kotlin"]
 featured: false
 draft: false

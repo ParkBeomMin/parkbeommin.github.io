@@ -3,6 +3,7 @@ title: "BOJ 11053[백준 11053]"
 description: "가장 긴 증가하는 부분 수열"
 publishedAt: 2019-10-09T06:30:00.000Z
 type: article
+category: algorithm
 tags: ["algorithm","baekjoon","dynamic-programming"]
 featured: false
 draft: false

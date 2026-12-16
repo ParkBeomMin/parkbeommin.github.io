@@ -3,6 +3,7 @@ title: "BOJ 1003[백준 1003]"
 description: "1. n은 40보다 작거나 같은 자연수이다."
 publishedAt: 2019-09-26T01:19:00.000Z
 type: article
+category: algorithm
 tags: ["algorithm","baekjoon","dynamic-programming"]
 featured: false
 draft: false

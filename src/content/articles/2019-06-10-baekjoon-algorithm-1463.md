@@ -3,6 +3,7 @@ title: "BOJ 1463[백준 1463]"
 description: "이 문제는 다이나믹 프로그래밍 문제로, bottom-up 방식으로 문제를 해결하였습니다."
 publishedAt: 2019-06-09T20:20:00.000Z
 type: article
+category: algorithm
 tags: ["algorithm","baekjoon","dynamic-programming"]
 featured: false
 draft: false

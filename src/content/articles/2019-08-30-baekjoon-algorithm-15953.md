@@ -3,6 +3,7 @@ title: "BOJ 15953[백준 15953]"
 description: "제1회 코드페스티벌과 제2회 코드페스티벌의 등수에 따른 상금을 계산하는 문제입니다."
 publishedAt: 2019-08-29T20:12:00.000Z
 type: article
+category: algorithm
 tags: ["algorithm","baekjoon"]
 featured: false
 draft: false

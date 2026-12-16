@@ -1,6 +1,9 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { SITE_NAME } from '../data/site';
+import { getLang, localePath, stripLang, useDictionary } from '../i18n';
+import type { JsonLd } from '../utils/seo';
 import SearchOverlay from '../components/SearchOverlay.astro';
 
 export interface Props {
@@ -10,6 +13,10 @@ export interface Props {
   type?: 'website' | 'article';
   publishedAt?: string;
   updatedAt?: string;
+  // Set when the same page exists in Korean and English
+  translated?: boolean;
+  noindex?: boolean;
+  jsonLd?: JsonLd[];
 }
 
 const { 
@@ -18,23 +25,36 @@ const {
   image = '/og-default.png',
   type = 'website',
   publishedAt,
-  updatedAt 
+  updatedAt,
+  translated = false,
+  noindex = false,
+  jsonLd = []
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const lang = getLang(Astro.url.pathname);
+const t = useDictionary(lang);
+const path = stripLang(Astro.url.pathname);
+const canonicalURL = new URL(localePath(lang, path), Astro.site);
 ---
 
 <!doctype html>
-<html lang="ko">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     
     <!-- Canonical URL -->
     <link rel="canonical" href={canonicalURL} />
+    {translated && (
+      <>
+        <link rel="alternate" hreflang="ko" href={new URL(localePath('ko', path), Astro.site)} />
+        <link rel="alternate" hreflang="en" href={new URL(localePath('en', path), Astro.site)} />
+        <link rel="alternate" hreflang="x-default" href={new URL(localePath('ko', path), Astro.site)} />
+      </>
+    )}
+    {noindex && <meta name="robots" content="noindex, follow" />}
     
     <!-- SEO Meta Tags -->
     <title>{title}</title>
@@ -46,8 +66,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(image, Astro.site)} />
-    <meta property="og:site_name" content="blog" />
-    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content={t.ogLocale} />
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -64,11 +84,19 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     )}
     
     <!-- RSS Feed -->
-    <link rel="alternate" type="application/rss+xml" title="blog RSS Feed" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} RSS`} href={lang === 'en' ? '/en/rss.xml' : '/rss.xml'} />
+
+    <!-- Structured data -->
+    {jsonLd.map(data => (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+    ))}
     
-    <!-- Preload fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
 
     <!-- Google AdSense -->
     <script
@@ -157,9 +185,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     </script>
   </head>
   <body>
-    <a href="#main-content" class="skip-link">메인 콘텐츠로 바로가기</a>
+    <a href="#main-content" class="skip-link">{t.skip}</a>
     
-    <Header />
+    <Header translated={translated} />
     
     <main id="main-content">
       <slot />
@@ -202,19 +230,19 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   
   /* Design System Variables */
   :root {
-    /* Colors - warm off-white canvas, near-black typography */
-    --color-background: #fefdfb;
+    /* Colors - white canvas, navy typography, blue accent */
+    --color-background: #ffffff;
     --color-surface: #ffffff;
-    --color-text-primary: #111111;
-    --color-text-secondary: #4a4a4a;
-    --color-text-muted: #737373;
-    --color-accent: #6366f1;
-    --color-accent-hover: #5855e6;
-    --color-border-light: #e8e8e8;
-    --color-border: #d1d1d1;
+    --color-text-primary: #101a2e;
+    --color-text-secondary: #46536a;
+    --color-text-muted: #66728a;
+    --color-accent: #2456d6;
+    --color-accent-hover: #1a43ad;
+    --color-border-light: #e6eaf1;
+    --color-border: #d3dae6;
     
     /* Typography */
-    --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, 
+    --font-family-base: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, 
                         "Helvetica Neue", Arial, "Noto Sans", sans-serif,
                         "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
     --font-family-mono: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas,
@@ -230,8 +258,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     --space-3xl: 4rem;
     
     /* Layout */
-    --content-max-width: 920px;
-    --prose-max-width: 680px;
+    --content-max-width: 1136px;
+    --prose-max-width: 720px;
     --header-height: 64px;
     
     /* Border radius */
@@ -257,10 +285,16 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     line-height: 1.6;
   }
   
+  /* Keep auto-placed ads inside the content column */
+  .google-auto-placed,
+  .google-auto-placed ins.adsbygoogle {
+    max-width: 100%;
+  }
+
   /* Skip link for accessibility */
   .skip-link {
     position: absolute;
-    top: -40px;
+    top: -100px;
     left: 6px;
     background: var(--color-accent);
     color: white;

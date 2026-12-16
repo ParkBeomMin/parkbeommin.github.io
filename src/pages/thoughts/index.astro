@@ -6,7 +6,8 @@ const thoughts = await getPublishedThoughts();
 ---
 
 <BaseLayout
-  title="Thoughts - blog"
+  noindex={thoughts.length === 0}
+  title="Thoughts - ParkBeomMin"
   description="짧은 생각과 메모들을 기록하는 공간입니다."
 >
   <div class="thoughts-page">
@@ -27,7 +28,7 @@ const thoughts = await getPublishedThoughts();
               </time>
               <div class="thought-content">
                 <h2 class="thought-title">
-                  <a href={`/thoughts/${thought.id}`} class="thought-link">
+                  <a href={`/thoughts/${thought.id}/`} class="thought-link">
                     {thought.data.title}
                   </a>
                 </h2>
@@ -151,7 +152,7 @@ const thoughts = await getPublishedThoughts();
   .tag {
     display: inline-block;
     padding: var(--space-xs) var(--space-sm);
-    background: rgba(99, 102, 241, 0.1);
+    background: rgba(36, 86, 214, 0.1);
     color: var(--color-accent);
     border-radius: var(--radius-sm);
     font-size: 0.75rem;

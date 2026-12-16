@@ -3,6 +3,7 @@ title: "BOJ 2748[백준 2748]"
 description: "1. n은 90보다 작거나 같은 자연수이다."
 publishedAt: 2019-09-26T00:13:00.000Z
 type: article
+category: algorithm
 tags: ["algorithm","baekjoon","dynamic-programming"]
 featured: false
 draft: false

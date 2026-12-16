@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_NAME, AUTHOR } from '../data/site';
+import { getLang, localePath, useDictionary } from '../i18n';
+import { profileJsonLd } from '../utils/seo';
+import { getTopicGroups } from '../utils/content';
+
+const lang = getLang(Astro.url.pathname);
+const t = useDictionary(lang);
+const groups = await getTopicGroups(lang);
+---
+
+<BaseLayout title={`About - ${SITE_NAME}`} description={t.aboutDescription} translated jsonLd={profileJsonLd(lang, Astro.site!)}>
+  <div class="container">
+    <h1>{AUTHOR[lang]}</h1>
+    <p>{t.siteDescription}</p>
+
+    <h2>{t.aboutTopics}</h2>
+    <ul>
+      {groups.map(({ topic }) => (
+        <li><a href={localePath(lang, `/topics/${topic.id}`)}>{topic.label}</a>: {topic.description}</li>
+      ))}
+    </ul>
+
+    <h2>{t.aboutLinks}</h2>
+    <ul>
+      <li>GitHub: <a href={AUTHOR.github} target="_blank" rel="noopener noreferrer">@ParkBeomMin</a></li>
+      <li>{t.aboutSource}: <a href="https://github.com/ParkBeomMin/parkbeommin.github.io" target="_blank" rel="noopener noreferrer">parkbeommin.github.io</a></li>
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .container {
+    max-width: var(--prose-max-width);
+    margin: 0 auto;
+    padding: var(--space-3xl) var(--space-md);
+    color: var(--color-text-secondary);
+    line-height: 1.75;
+  }
+
+  h1 {
+    margin-bottom: var(--space-md);
+    color: var(--color-text-primary);
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  h2 {
+    margin: var(--space-2xl) 0 var(--space-sm);
+    color: var(--color-text-primary);
+    font-size: 1.25rem;
+  }
+
+  ul {
+    padding-left: 1.2rem;
+  }
+
+  li {
+    margin-bottom: var(--space-xs);
+  }
+
+  a {
+    color: var(--color-accent);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+</style>

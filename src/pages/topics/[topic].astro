@@ -1,0 +1,15 @@
+---
+import Topic from '../../views/Topic.astro';
+import { getTopicGroups } from '../../utils/content';
+
+export async function getStaticPaths() {
+  const groups = await getTopicGroups('ko');
+  const others = new Set((await getTopicGroups('en')).map(group => group.topic.id));
+  return groups.map(({ topic, articles }) => ({
+    params: { topic: topic.id },
+    props: { topic, articles, translated: others.has(topic.id) }
+  }));
+}
+---
+
+<Topic {...Astro.props} />

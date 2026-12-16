@@ -3,6 +3,7 @@ title: "블로그 개편기 EP.3"
 description: "Jekyll 기반 기존 블로그에서 새로운 블로그로 포스팅을 이전하고, Giscus 댓글 시스템을 적용하며, 배포 과정을 정리한 블로그 개편 마지막 에피소드입니다."
 publishedAt: 2023-09-06T00:47:00.000Z
 type: article
+category: blog
 tags: ["blog","nuxt","tailwindCSS"]
 featured: false
 draft: false

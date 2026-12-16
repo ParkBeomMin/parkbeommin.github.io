@@ -3,6 +3,7 @@ title: "[안드로이드 스튜디오] 함수 오버라이드 시 의미 있는 
 description: "안드로이드 스튜디오를 사용하면서 **자동완성 기능**이 있어서 정말 정말 편리하고 좋게 사용하고 있습니다."
 publishedAt: 2019-07-01T08:53:00.000Z
 type: article
+category: app
 tags: ["android-studio"]
 featured: false
 draft: false

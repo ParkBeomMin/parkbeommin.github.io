@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import Icon from '../components/Icon.astro';
+import { SITE_NAME } from '../data/site';
+import { getLang, localePath, useDictionary } from '../i18n';
+import { getTopicGroups } from '../utils/content';
+
+const PREVIEW_COUNT = 6;
+const lang = getLang(Astro.url.pathname);
+const t = useDictionary(lang);
+const groups = await getTopicGroups(lang);
+const total = groups.reduce((sum, group) => sum + group.articles.length, 0);
+---
+
+<BaseLayout title={`${t.articles} - ${SITE_NAME}`} description={t.articlesDescription} translated>
+  <div class="container">
+    <header class="page-header">
+      <h1 class="page-title">{t.articles}</h1>
+      <p class="page-description">{t.articlesIntro(total)}</p>
+    </header>
+
+    {groups.map(({ topic, articles }) => (
+      <section class="topic-section" aria-labelledby={`topic-${topic.id}`} style={`--topic-color: ${topic.color}; --topic-tint: ${topic.tint}`}>
+        <div class="topic-head">
+          <span class="topic-icon"><Icon name={topic.id} size={24} /></span>
+          <h2 id={`topic-${topic.id}`} class="topic-title">
+            <a href={localePath(lang, `/topics/${topic.id}`)}>{topic.label}</a>
+            <span class="topic-count">{articles.length}</span>
+          </h2>
+          <p class="topic-description">{topic.description}</p>
+          {articles.length > PREVIEW_COUNT && (
+            <a href={localePath(lang, `/topics/${topic.id}`)} class="topic-more">{t.viewAll(articles.length)}</a>
+          )}
+        </div>
+        <div class="topic-articles">
+          {articles.slice(0, PREVIEW_COUNT).map(article => <ArticleCard article={article} variant="row" />)}
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .container {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+    padding: var(--space-3xl) var(--space-md);
+  }
+
+  .page-title {
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .page-description {
+    margin-top: var(--space-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .topic-section {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: var(--space-2xl);
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .topic-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: var(--space-md);
+    border-radius: var(--radius-lg);
+    background: var(--topic-tint);
+    color: var(--topic-color);
+  }
+
+  .topic-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  .topic-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .topic-title a:hover {
+    color: var(--topic-color);
+  }
+
+  .topic-count {
+    margin-left: 4px;
+    color: var(--color-text-muted);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .topic-description {
+    margin-top: var(--space-xs);
+    color: var(--color-text-secondary);
+    font-size: 0.94rem;
+    word-break: keep-all;
+  }
+
+  .topic-more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: var(--space-sm);
+    color: var(--topic-color);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .topic-more:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      padding: var(--space-2xl) var(--space-md);
+    }
+
+    .topic-section {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+  }
+</style>

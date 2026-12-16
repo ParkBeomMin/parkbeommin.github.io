@@ -6,7 +6,8 @@ const books = await getPublishedBooks();
 ---
 
 <BaseLayout
-  title="Bookshelf - blog"
+  noindex={books.length === 0}
+  title="Bookshelf - ParkBeomMin"
   description="읽은 책들에 대한 생각과 노트를 모아둔 서재입니다."
 >
   <div class="bookshelf-page">
@@ -22,7 +23,7 @@ const books = await getPublishedBooks();
         <div class="books-grid">
           {books.map(book => (
             <article class="book-card">
-              <a href={`/bookshelf/${book.id}`} class="book-link">
+              <a href={`/bookshelf/${book.id}/`} class="book-link">
                 <div class="book-cover">
                   <svg width="120" height="180" viewBox="0 0 120 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <rect width="120" height="180" rx="6" fill="var(--color-accent)" opacity="0.8"/>
@@ -180,7 +181,7 @@ const books = await getPublishedBooks();
   .tag {
     display: inline-block;
     padding: var(--space-xs) var(--space-sm);
-    background: rgba(99, 102, 241, 0.1);
+    background: rgba(36, 86, 214, 0.1);
     color: var(--color-accent);
     border-radius: var(--radius-sm);
     font-size: 0.75rem;

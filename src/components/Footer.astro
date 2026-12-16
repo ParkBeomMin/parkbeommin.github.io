@@ -1,5 +1,9 @@
 ---
 import SocialLinks from './SocialLinks.astro';
+import { SITE_NAME } from '../data/site';
+import { getLang, useDictionary } from '../i18n';
+
+const t = useDictionary(getLang(Astro.url.pathname));
 
 const currentYear = new Date().getFullYear();
 ---
@@ -8,13 +12,13 @@ const currentYear = new Date().getFullYear();
   <div class="footer-container">
     <div class="footer-content">
       <div class="footer-text">
-        <p>© {currentYear} blog. 모든 권리 보유.</p>
+        <p>© {currentYear} {SITE_NAME}</p>
         <p class="site-stats">
           <span id="busuanzi_container_site_pv" style="display: none;">
-            누적 조회 <span id="busuanzi_value_site_pv"></span>
+            {t.totalViews} <span id="busuanzi_value_site_pv"></span>
           </span>
           <span id="busuanzi_container_site_uv" style="display: none;">
-            방문자 <span id="busuanzi_value_site_uv"></span>
+            {t.visitors} <span id="busuanzi_value_site_uv"></span>
           </span>
         </p>
       </div>

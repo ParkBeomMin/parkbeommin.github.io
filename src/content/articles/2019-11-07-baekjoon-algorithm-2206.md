@@ -3,6 +3,7 @@ title: "BOJ 2206[백준 2206]"
 description: "벽 부수고 이동하기"
 publishedAt: 2019-11-07T09:58:00.000Z
 type: article
+category: algorithm
 tags: ["algorithm","baekjoon","bfs"]
 featured: false
 draft: false

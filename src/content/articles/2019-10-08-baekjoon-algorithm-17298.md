@@ -3,6 +3,7 @@ title: "BOJ 17298[백준 17298]"
 description: "아마 분류가 스택이 아니었으면, 문자열 탐색하면서 풀어보려고 시도해봤을 것 같네요.."
 publishedAt: 2019-10-08T13:40:00.000Z
 type: article
+category: algorithm
 tags: ["algorithm","baekjoon","stack"]
 featured: false
 draft: false

@@ -3,6 +3,7 @@ title: "[React Native] React Native 시작하기 - Expo"
 description: "저번 포스팅에서 React Native에 대해서 알아보았습니다."
 publishedAt: 2019-07-13T17:21:00.000Z
 type: article
+category: app
 tags: ["react-native"]
 featured: false
 draft: false

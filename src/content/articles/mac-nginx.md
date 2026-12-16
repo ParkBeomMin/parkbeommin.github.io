@@ -3,6 +3,7 @@ title: "MAC nginx 설치하기"
 description: "Mac에 nginx를 설치해보자."
 publishedAt: 2024-01-03T01:50:00.000Z
 type: article
+category: infra
 tags: ["mac","nginx","m2"]
 featured: false
 draft: false

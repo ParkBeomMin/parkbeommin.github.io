@@ -1,7 +1,17 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import TableOfContents from '../components/TableOfContents.astro';
+import TopicBadge from '../components/TopicBadge.astro';
+import type { TopicId } from '../data/topics';
 import { formatDate } from '../utils/content';
+import type { JsonLd } from '../utils/seo';
+import { SITE_NAME } from '../data/site';
+import { getLang, localePath, useDictionary } from '../i18n';
+
+interface ArticleLink {
+  href: string;
+  title: string;
+}
 
 export interface Props {
   title: string;
@@ -12,6 +22,14 @@ export interface Props {
   readingTime?: number;
   type: 'article' | 'thought' | 'book';
   bookAuthor?: string;
+  category?: TopicId;
+  previous?: ArticleLink;
+  next?: ArticleLink;
+  seoTitle?: string;
+  seoDescription?: string;
+  image?: string;
+  translated?: boolean;
+  jsonLd?: JsonLd[];
   headings?: {
     id: string;
     text: string;
@@ -28,13 +46,24 @@ const {
   readingTime,
   type,
   bookAuthor,
+  category,
+  previous,
+  next,
+  seoTitle = title,
+  seoDescription = description,
+  image,
+  translated,
+  jsonLd,
   headings = []
 } = Astro.props;
 
-const typeLabels = {
-  article: 'Article',
-  thought: 'Thought', 
-  book: 'Book Review'
+const lang = getLang(Astro.url.pathname);
+const t = useDictionary(lang);
+const typeLabels = { article: t.typeArticle, thought: t.typeThought, book: t.typeBook };
+const listLinks = {
+  article: { href: localePath(lang, '/articles'), label: t.articles },
+  thought: { href: '/thoughts/', label: t.thoughts },
+  book: { href: '/bookshelf/', label: t.books }
 };
 
 // TOC가 있는지 확인 (h2, h3 헤딩이 있는 article)
@@ -42,8 +71,11 @@ const hasToc = type === 'article' && headings.filter(h => h.level >= 2 && h.leve
 ---
 
 <BaseLayout
-  title={`${title} - blog`}
-  description={description}
+  title={`${seoTitle} - ${SITE_NAME}`}
+  description={seoDescription}
+  image={image}
+  translated={translated}
+  jsonLd={jsonLd}
   type="article"
   publishedAt={publishedAt.toISOString()}
   updatedAt={updatedAt?.toISOString()}
@@ -52,17 +84,21 @@ const hasToc = type === 'article' && headings.filter(h => h.level >= 2 && h.leve
     <div class="container">
       <header class="article-header">
         <div class="article-meta">
-          <span class="article-type">{typeLabels[type]}</span>
+          {category ? (
+            <TopicBadge topicId={category} link />
+          ) : (
+            <span class="article-type">{typeLabels[type]}</span>
+          )}
           <time datetime={publishedAt.toISOString()} class="article-date">
-            {formatDate(publishedAt)}
+            {formatDate(publishedAt, lang)}
           </time>
           {readingTime && (
-            <span class="reading-time" aria-label={`읽는 시간 ${readingTime}분`}>
-              {readingTime}분
+            <span class="reading-time">
+              {t.minutes(readingTime)}
             </span>
           )}
           <span id="busuanzi_container_page_pv" class="page-views" style="display: none;">
-            조회수 <span id="busuanzi_value_page_pv"></span>
+            {t.views} <span id="busuanzi_value_page_pv"></span>
           </span>
         </div>
         
@@ -76,8 +112,8 @@ const hasToc = type === 'article' && headings.filter(h => h.level >= 2 && h.leve
         
         {updatedAt && (
           <div class="update-notice">
-            최종 수정: <time datetime={updatedAt.toISOString()}>
-              {formatDate(updatedAt)}
+            {t.updated}: <time datetime={updatedAt.toISOString()}>
+              {formatDate(updatedAt, lang)}
             </time>
           </div>
         )}
@@ -103,11 +139,27 @@ const hasToc = type === 'article' && headings.filter(h => h.level >= 2 && h.leve
       </div>
       
       <footer class="article-footer">
-        <nav class="article-nav" aria-label="글 네비게이션">
-          <a href={`/${type === 'article' ? 'articles' : type === 'thought' ? 'thoughts' : 'bookshelf'}`} class="nav-back">
-            ← {typeLabels[type]} 목록으로 돌아가기
+        {(previous || next) && (
+          <nav class="topic-nav" aria-label={t.sameTopic}>
+            {previous && (
+              <a href={previous.href} class="topic-nav-link" rel="prev">
+                <span>{t.previous}</span>
+                <strong>{previous.title}</strong>
+              </a>
+            )}
+            {next && (
+              <a href={next.href} class="topic-nav-link topic-nav-link--next" rel="next">
+                <span>{t.next}</span>
+                <strong>{next.title}</strong>
+              </a>
+            )}
+          </nav>
+        )}
+        <div class="article-nav">
+          <a href={listLinks[type].href} class="nav-back">
+            ← {listLinks[type].label}
           </a>
-        </nav>
+        </div>
       </footer>
     </div>
   </article>
@@ -146,7 +198,7 @@ const hasToc = type === 'article' && headings.filter(h => h.level >= 2 && h.leve
   }
   
   .article-type {
-    background: rgba(99, 102, 241, 0.1);
+    background: rgba(36, 86, 214, 0.1);
     color: var(--color-accent);
     padding: var(--space-xs) var(--space-sm);
     border-radius: var(--radius-sm);
@@ -166,9 +218,11 @@ const hasToc = type === 'article' && headings.filter(h => h.level >= 2 && h.leve
   }
   
   .article-title {
-    font-size: 2.5rem;
-    font-weight: 700;
-    line-height: 1.2;
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    word-break: keep-all;
     margin-bottom: var(--space-md);
     color: var(--color-text-primary);
   }
@@ -181,8 +235,8 @@ const hasToc = type === 'article' && headings.filter(h => h.level >= 2 && h.leve
   }
   
   .article-description {
-    font-size: 1.25rem;
-    line-height: 1.6;
+    font-size: 1.1rem;
+    line-height: 1.7;
     color: var(--color-text-secondary);
     margin-bottom: var(--space-lg);
   }
@@ -203,7 +257,7 @@ const hasToc = type === 'article' && headings.filter(h => h.level >= 2 && h.leve
   .tag {
     display: inline-block;
     padding: var(--space-xs) var(--space-sm);
-    background: rgba(99, 102, 241, 0.1);
+    background: rgba(36, 86, 214, 0.1);
     color: var(--color-accent);
     border-radius: var(--radius-sm);
     font-size: 0.875rem;
@@ -241,16 +295,30 @@ const hasToc = type === 'article' && headings.filter(h => h.level >= 2 && h.leve
     line-height: 1.7;
   }
   
-  .prose > * {
+  .prose > :global(*) {
     margin-bottom: var(--space-lg);
   }
   
-  .prose > *:last-child {
+  .prose > :global(*:last-child) {
     margin-bottom: 0;
   }
   
-  .prose h2 {
-    font-size: 1.875rem;
+  /* Older posts use h1 for sections inside the body */
+  .prose :global(h1) {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-top: var(--space-2xl);
+    margin-bottom: var(--space-md);
+    scroll-margin-top: calc(var(--header-height) + var(--space-md));
+  }
+
+  .prose > :global(:first-child) {
+    margin-top: 0;
+  }
+
+  .prose :global(h2) {
+    font-size: 1.5rem;
     font-weight: 600;
     line-height: 1.3;
     margin-top: var(--space-2xl);
@@ -259,8 +327,8 @@ const hasToc = type === 'article' && headings.filter(h => h.level >= 2 && h.leve
     scroll-margin-top: calc(var(--header-height) + var(--space-md));
   }
   
-  .prose h3 {
-    font-size: 1.5rem;
+  .prose :global(h3) {
+    font-size: 1.25rem;
     font-weight: 600;
     line-height: 1.4;
     margin-top: var(--space-xl);
@@ -269,8 +337,8 @@ const hasToc = type === 'article' && headings.filter(h => h.level >= 2 && h.leve
     scroll-margin-top: calc(var(--header-height) + var(--space-md));
   }
   
-  .prose h4 {
-    font-size: 1.25rem;
+  .prose :global(h4) {
+    font-size: 1.1rem;
     font-weight: 600;
     line-height: 1.4;
     margin-top: var(--space-lg);
@@ -278,9 +346,9 @@ const hasToc = type === 'article' && headings.filter(h => h.level >= 2 && h.leve
     color: var(--color-text-primary);
   }
   
-  .prose h5,
-  .prose h6 {
-    font-size: 1.125rem;
+  .prose :global(h5),
+  .prose :global(h6) {
+    font-size: 1rem;
     font-weight: 600;
     line-height: 1.4;
     margin-top: var(--space-md);
@@ -288,43 +356,43 @@ const hasToc = type === 'article' && headings.filter(h => h.level >= 2 && h.leve
     color: var(--color-text-primary);
   }
   
-  .prose p {
+  .prose :global(p) {
     font-size: 1rem;
-    line-height: 1.7;
+    line-height: 1.8;
     margin-bottom: var(--space-lg);
   }
   
-  .prose a {
+  .prose :global(a) {
     color: var(--color-accent);
     text-decoration: none;
     font-weight: 500;
   }
   
-  .prose a:hover,
-  .prose a:focus {
+  .prose :global(a:hover),
+  .prose :global(a:focus) {
     color: var(--color-accent-hover);
     text-decoration: underline;
   }
   
-  .prose strong {
+  .prose :global(strong) {
     font-weight: 600;
     color: var(--color-text-primary);
   }
   
-  .prose em {
+  .prose :global(em) {
     font-style: italic;
   }
   
-  .prose code {
+  .prose :global(code) {
     font-family: var(--font-family-mono);
     font-size: 0.875em;
-    background: rgba(99, 102, 241, 0.1);
+    background: rgba(36, 86, 214, 0.1);
     color: var(--color-accent);
     padding: 0.2em 0.4em;
     border-radius: var(--radius-sm);
   }
   
-  .prose pre {
+  .prose :global(pre) {
     font-family: var(--font-family-mono);
     font-size: 0.875rem;
     line-height: 1.5;
@@ -336,14 +404,14 @@ const hasToc = type === 'article' && headings.filter(h => h.level >= 2 && h.leve
     margin: var(--space-xl) 0;
   }
   
-  .prose pre code {
+  .prose :global(pre code) {
     background: none;
     color: inherit;
     padding: 0;
     font-size: inherit;
   }
   
-  .prose blockquote {
+  .prose :global(blockquote) {
     border-left: 4px solid var(--color-accent);
     padding-left: var(--space-lg);
     margin: var(--space-xl) 0;
@@ -351,49 +419,51 @@ const hasToc = type === 'article' && headings.filter(h => h.level >= 2 && h.leve
     color: var(--color-text-secondary);
   }
   
-  .prose ul,
-  .prose ol {
+  .prose :global(ul),
+  .prose :global(ol) {
     padding-left: var(--space-lg);
     margin-bottom: var(--space-lg);
   }
   
-  .prose li {
+  .prose :global(li) {
     margin-bottom: var(--space-sm);
     line-height: 1.6;
   }
   
-  .prose li > ul,
-  .prose li > ol {
+  .prose :global(li > ul),
+  .prose :global(li > ol) {
     margin-top: var(--space-sm);
     margin-bottom: 0;
   }
   
-  .prose hr {
+  .prose :global(hr) {
     border: none;
     border-top: 1px solid var(--color-border-light);
     margin: var(--space-2xl) 0;
   }
   
-  .prose img {
+  .prose :global(img) {
     border-radius: var(--radius-md);
     margin: var(--space-xl) 0;
   }
   
-  .prose table {
+  .prose :global(table) {
+    display: block;
     width: 100%;
+    overflow-x: auto;
     border-collapse: collapse;
     margin: var(--space-xl) 0;
     font-size: 0.875rem;
   }
   
-  .prose table th,
-  .prose table td {
+  .prose :global(table th),
+  .prose :global(table td) {
     padding: var(--space-md);
     text-align: left;
     border-bottom: 1px solid var(--color-border-light);
   }
   
-  .prose table th {
+  .prose :global(table th) {
     background: var(--color-surface);
     font-weight: 600;
     color: var(--color-text-primary);
@@ -404,6 +474,41 @@ const hasToc = type === 'article' && headings.filter(h => h.level >= 2 && h.leve
     border-top: 1px solid var(--color-border-light);
   }
   
+  .topic-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+  }
+
+  .topic-nav-link {
+    padding: var(--space-md) 1.25rem;
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    color: var(--color-text-primary);
+    text-decoration: none;
+  }
+
+  .topic-nav-link:hover {
+    border-color: var(--color-accent);
+  }
+
+  .topic-nav-link span {
+    display: block;
+    color: var(--color-text-muted);
+    font-size: 0.83rem;
+  }
+
+  .topic-nav-link strong {
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .topic-nav-link--next {
+    grid-column: 2;
+    text-align: right;
+  }
+
   .nav-back {
     display: inline-flex;
     align-items: center;
@@ -422,7 +527,7 @@ const hasToc = type === 'article' && headings.filter(h => h.level >= 2 && h.leve
   .nav-back:focus {
     border-color: var(--color-accent);
     color: var(--color-accent);
-    background: rgba(99, 102, 241, 0.05);
+    background: rgba(36, 86, 214, 0.05);
   }
   
   /* Mobile responsive */
@@ -431,8 +536,16 @@ const hasToc = type === 'article' && headings.filter(h => h.level >= 2 && h.leve
       padding: var(--space-xl) 0;
     }
     
+    .topic-nav {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .topic-nav-link--next {
+      grid-column: 1;
+    }
+
     .article-title {
-      font-size: 2rem;
+      font-size: 1.75rem;
     }
     
     .article-description {
@@ -444,27 +557,27 @@ const hasToc = type === 'article' && headings.filter(h => h.level >= 2 && h.leve
       gap: var(--space-sm);
     }
     
-    .prose h2 {
+    .prose :global(h1) {
       font-size: 1.5rem;
+    }
+
+    .prose :global(h2) {
+      font-size: 1.35rem;
       scroll-margin-top: var(--space-md);
     }
     
-    .prose h3 {
-      font-size: 1.25rem;
+    .prose :global(h3) {
+      font-size: 1.2rem;
       scroll-margin-top: var(--space-md);
     }
   }
   
   @media (max-width: 480px) {
-    .container {
-      padding: 0 var(--space-sm);
-    }
-    
     .article-title {
       font-size: 1.75rem;
     }
     
-    .prose pre {
+    .prose :global(pre) {
       padding: var(--space-md);
       font-size: 0.8rem;
     }

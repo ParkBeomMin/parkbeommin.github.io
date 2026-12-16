@@ -3,6 +3,7 @@ title: "[Vanilla JS] About Me 프로젝트 - 라우터 구성하기"
 description: "바닐라 자바스크립트 프로젝트 시리즈의 세 번째입니다. About Me 페이지에 인터랙티브한 기능들을 추가하여 더욱 동적인 사용자 경험을 제공합니다."
 publishedAt: 2023-07-10T01:16:00.000Z
 type: article
+category: web
 tags: ["web","frontend"]
 featured: false
 draft: false
@@ -16,7 +17,7 @@ coverAlt: "About Me Project"
 > [About Me](https://aboutme2.web.app)  
 > 친구들이 생각하는 나는 어떤 사람일까? 친구들의 마음이 모여 나의 새싹을 키워보세요!
 
-지난 [라우터 구성하기](https://parkbeommin.github.io/web/frontend/vanillajs-project_2/)에 이어서 프로젝트의 페이지 및 컴포넌트 구성에 대해 이야기해보겠습니다.
+지난 [라우터 구성하기](/articles/2023-06-27-vanillajs-project_2/)에 이어서 프로젝트의 페이지 및 컴포넌트 구성에 대해 이야기해보겠습니다.
 
 About Me 컨셉은 나의 새싹을 만들어 키우는 것입니다.  
 나의 새싹을 만들면, 색상 및 종류가 랜덤하게 정해지고 id가 부여됩니다.  

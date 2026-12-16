@@ -3,6 +3,7 @@ title: "gitalk -> giscus"
 description: "Nuxt로 구현되어 있던 블로그를 Hexo로 변경하면서"
 publishedAt: 2025-10-22T14:09:31.000Z
 type: article
+category: blog
 tags: []
 featured: false
 draft: true

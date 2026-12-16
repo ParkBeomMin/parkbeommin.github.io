@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AuthorIntro from '../components/AuthorIntro.astro';
+import FeaturedArticle from '../components/FeaturedArticle.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import ThoughtsList from '../components/ThoughtsList.astro';
+import BookshelfRow from '../components/BookshelfRow.astro';
+import Icon from '../components/Icon.astro';
+import { SITE_NAME } from '../data/site';
+import { getLang, localePath, useDictionary } from '../i18n';
+import { homeJsonLd } from '../utils/seo';
+import {
+  getFeaturedArticle,
+  getLatestArticles,
+  getPublishedThoughts,
+  getPublishedBooks
+} from '../utils/content';
+
+const lang = getLang(Astro.url.pathname);
+const t = useDictionary(lang);
+const featuredArticle = await getFeaturedArticle(lang);
+const latestArticles = await getLatestArticles(12, lang);
+const thoughts = lang === 'ko' ? await getPublishedThoughts() : [];
+const books = lang === 'ko' ? await getPublishedBooks() : [];
+---
+
+<BaseLayout title={`${SITE_NAME} - ${t.siteTitle}`} description={t.siteDescription} translated jsonLd={homeJsonLd(lang, Astro.site!)}>
+  <div class="container">
+    <AuthorIntro />
+
+    {featuredArticle && <FeaturedArticle article={featuredArticle} />}
+
+    <section class="latest" aria-labelledby="latest-title">
+      <div class="section-header">
+        <h2 id="latest-title" class="section-title"><Icon name="clock" size={20} /> {t.latest}</h2>
+        <a href={localePath(lang, '/articles')} class="section-more">{t.allArticles}</a>
+      </div>
+      <div class="articles-grid">
+        {latestArticles.map(article => <ArticleCard article={article} />)}
+      </div>
+    </section>
+
+    {(thoughts.length > 0 || books.length > 0) && (
+      <div class="lower-content">
+        {thoughts.length > 0 && <ThoughtsList thoughts={thoughts} />}
+        {books.length > 0 && <BookshelfRow books={books} />}
+      </div>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .container {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+    padding: 0 var(--space-md) var(--space-3xl);
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-md);
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .section-more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-accent);
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .section-more:hover {
+    text-decoration: underline;
+  }
+
+  .articles-grid,
+  .lower-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+
+  .lower-content {
+    margin-top: var(--space-3xl);
+  }
+
+  @media (max-width: 768px) {
+    .articles-grid,
+    .lower-content {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+  }
+</style>

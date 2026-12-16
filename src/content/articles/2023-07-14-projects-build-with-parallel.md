@@ -3,6 +3,7 @@ title: "[DX] 다수의 프로젝트 병렬로 빌드&배포하기"
 description: "프로젝트 빌드 시간을 단축하기 위해 병렬 처리를 활용하는 방법을 알아봅니다. 빌드 성능 최적화 기법과 도구들을 소개합니다."
 publishedAt: 2023-07-14T01:48:00.000Z
 type: article
+category: infra
 tags: ["dx","linux","shellscript"]
 featured: false
 draft: false

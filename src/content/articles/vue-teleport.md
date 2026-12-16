@@ -3,6 +3,7 @@ title: "Vue3 Teleport, Pinia랑 찰떡궁합?!"
 description: "Vue3의 Teleport 기능을 활용하여 어디서든 원하는 곳으로 컴포넌트를 렌더링할 수 있습니다. Pinia와 결합하여 전역 알럿 시스템을 구현하는 방법을 알아봅니다."
 publishedAt: 2023-12-27T06:50:00.000Z
 type: article
+category: web
 tags: ["vue","vue3","teleport","pinia","js"]
 featured: false
 draft: false

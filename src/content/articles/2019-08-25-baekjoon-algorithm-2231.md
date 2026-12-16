@@ -3,6 +3,7 @@ title: "BOJ 2231[백준 2231]"
 description: "자연수 N이 주어졌을 때, N의 가장 작은 생성자를 구하는 문제입니다."
 publishedAt: 2019-08-24T18:50:00.000Z
 type: article
+category: algorithm
 tags: ["algorithm","baekjoon","brute-force"]
 featured: false
 draft: false

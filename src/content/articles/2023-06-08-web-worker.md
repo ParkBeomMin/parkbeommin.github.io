@@ -3,6 +3,7 @@ title: "웹워커와 서비스워커"
 description: "Web Worker와 Service Worker는 웹 브라우저의 메인 스레드와 별도로 동작하는 백그라운드 스레드입니다. 각각의 특징과 활용 방법을 알아봅니다."
 publishedAt: 2023-06-08T00:23:00.000Z
 type: article
+category: web
 tags: ["web","frontend"]
 featured: false
 draft: false

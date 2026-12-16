@@ -1,6 +1,7 @@
 ---
 import type { ArticleEntry } from '../utils/content';
 import { formatDate, extractExcerpt } from '../utils/content';
+import { getLang, localePath, useDictionary } from '../i18n';
 import { getArticleThumbnail } from '../utils/thumbnail';
 
 export interface Props {
@@ -9,6 +10,8 @@ export interface Props {
 
 const { article } = Astro.props;
 const { id, data } = article;
+const lang = getLang(Astro.url.pathname);
+const t = useDictionary(lang);
 const excerpt = extractExcerpt(article.body || '', 200);
 const thumbnail = getArticleThumbnail(data.cover, data.coverAlt, article.body, data.title);
 ---
@@ -19,11 +22,11 @@ const thumbnail = getArticleThumbnail(data.cover, data.coverAlt, article.body, d
       {thumbnail.isPlaceholder ? (
         <div class="placeholder-svg" aria-hidden="true">
           <svg width="240" height="140" viewBox="0 0 240 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="240" height="140" rx="8" fill="#6366f1" opacity="0.1"/>
-            <rect x="20" y="30" width="200" height="8" rx="4" fill="#6366f1" opacity="0.3"/>
-            <rect x="20" y="50" width="160" height="6" rx="3" fill="#6366f1" opacity="0.2"/>
-            <rect x="20" y="70" width="180" height="6" rx="3" fill="#6366f1" opacity="0.2"/>
-            <circle cx="200" cy="100" r="16" fill="#6366f1" opacity="0.4"/>
+            <rect width="240" height="140" rx="8" fill="#2456d6" opacity="0.1"/>
+            <rect x="20" y="30" width="200" height="8" rx="4" fill="#2456d6" opacity="0.3"/>
+            <rect x="20" y="50" width="160" height="6" rx="3" fill="#2456d6" opacity="0.2"/>
+            <rect x="20" y="70" width="180" height="6" rx="3" fill="#2456d6" opacity="0.2"/>
+            <circle cx="200" cy="100" r="16" fill="#2456d6" opacity="0.4"/>
           </svg>
         </div>
       ) : (
@@ -41,17 +44,17 @@ const thumbnail = getArticleThumbnail(data.cover, data.coverAlt, article.body, d
     <div class="featured-info">
       <div class="featured-meta">
         <time datetime={data.publishedAt.toISOString()} class="featured-date">
-          {formatDate(data.publishedAt)}
+          {formatDate(data.publishedAt, lang)}
         </time>
         {data.readingTime && (
-          <span class="featured-reading-time" aria-label={`읽는 시간 ${data.readingTime}분`}>
-            {data.readingTime}분
+          <span class="featured-reading-time" >
+            {t.minutes(data.readingTime)}
           </span>
         )}
       </div>
 
       <h2 id="featured-title" class="featured-title">
-        <a href={`/articles/${id}`} class="featured-link">
+        <a href={localePath(lang, `/articles/${id}`)} class="featured-link">
           {data.title}
         </a>
       </h2>
@@ -162,7 +165,7 @@ const thumbnail = getArticleThumbnail(data.cover, data.coverAlt, article.body, d
   .tag {
     display: inline-block;
     padding: var(--space-sm) var(--space-md);
-    background: rgba(99, 102, 241, 0.08);
+    background: rgba(36, 86, 214, 0.08);
     color: var(--color-accent);
     border-radius: var(--radius-md);
     font-size: 0.9rem;

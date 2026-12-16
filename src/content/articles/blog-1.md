@@ -3,6 +3,7 @@ title: "블로그 개편기 EP.1"
 description: "깔끔하고 내 입맛대로 블로그를 꾸며보고 싶어 시작한 블로그 개편기입니다. 재그지그의 개발 블로그와 우아한 기술블로그를 참고하여 Nuxt3와 TailwindCSS를 활용한 개편을 진행합니다."
 publishedAt: 2023-08-05T02:19:00.000Z
 type: article
+category: blog
 tags: ["markdown","blog","nuxt","tailwindCSS"]
 featured: false
 draft: false

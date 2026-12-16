@@ -1,0 +1,45 @@
+---
+// Default cover for articles without an image
+import Icon from './Icon.astro';
+import { topics, type TopicId } from '../data/topics';
+
+export interface Props {
+  topicId: TopicId;
+  title: string;
+}
+
+const { topicId, title } = Astro.props;
+const topic = topics[topicId];
+const problemNumber = topicId === 'algorithm' ? title.match(/BOJ\s*(\d+)/)?.[1] : undefined;
+---
+
+<div
+  class="topic-cover"
+  style={`--topic-color: ${topic.color}; --topic-tint: ${topic.tint}`}
+  aria-hidden="true"
+>
+  {problemNumber ? (
+    <span class="cover-number">{problemNumber}</span>
+  ) : (
+    <Icon name={topic.id} size={72} />
+  )}
+</div>
+
+<style>
+  .topic-cover {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    background: var(--topic-tint);
+    color: var(--topic-color);
+  }
+
+  .cover-number {
+    font-size: clamp(3rem, 8vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

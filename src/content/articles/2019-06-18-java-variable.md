@@ -3,6 +3,7 @@ title: "자바 변수&상수"
 description: "프로그래밍을 처음 시작하면서 접하게 되는 개념이 바로 **변수** 입니다."
 publishedAt: 2019-06-17T18:33:00.000Z
 type: article
+category: app
 tags: ["java"]
 featured: false
 draft: false

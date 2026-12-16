@@ -3,6 +3,7 @@ title: "안드로이드 코틀린 시작하기 - Hello World"
 description: "가장 최근에 등장했고, 현재 안드로이드 기본 레이아웃인 **Constrain Layout**을 사용합니다."
 publishedAt: 2019-06-20T04:37:00.000Z
 type: article
+category: app
 tags: ["android","kotlin"]
 featured: false
 draft: false

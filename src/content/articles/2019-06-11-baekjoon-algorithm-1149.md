@@ -3,6 +3,7 @@ title: "BOJ 1149[백준 1149]"
 description: "1. 집을 빨강, 초록, 파랑중에 하나로 칠한다."
 publishedAt: 2019-06-11T13:25:00.000Z
 type: article
+category: algorithm
 tags: ["algorithm","baekjoon","dynamic-programming"]
 featured: false
 draft: false

@@ -3,6 +3,7 @@ title: "MAC 루트 경로에 폴더 만들기"
 description: "mac 환경에서 Root 디렉토리에 LOGS 폴더를 만드는 방법을 알아봅니다. 권한 문제와 심볼릭 링크를 활용한 해결방법을 다룹니다."
 publishedAt: 2023-12-26T05:26:00.000Z
 type: article
+category: infra
 tags: ["mac","symbolic","link"]
 featured: false
 draft: false

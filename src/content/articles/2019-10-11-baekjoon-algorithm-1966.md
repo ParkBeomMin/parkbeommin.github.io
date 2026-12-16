@@ -3,6 +3,7 @@ title: "BOJ 1966[백준 1966]"
 description: "어떻게든 큐를 활용해서 이것 저것해보려고 시도를 해봤는데.. 잘 안되더라구요.. 흑.."
 publishedAt: 2019-10-11T13:01:00.000Z
 type: article
+category: algorithm
 tags: ["algorithm","baekjoon","queue"]
 featured: false
 draft: false

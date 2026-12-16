@@ -3,6 +3,7 @@ title: "[React Native] React Native 시작하기 - React Native CLI"
 description: "저번 포스팅에서 React Native 개발 환경을 Expo로 셋팅하는 것에 대해서 알아보았습니다."
 publishedAt: 2019-07-15T13:29:00.000Z
 type: article
+category: app
 tags: ["react-native"]
 featured: false
 draft: false

@@ -3,6 +3,7 @@ title: "BOJ 2798[백준 2798]"
 description: "N개의 카드가 주어지고, 카드의 합이 M을 넘지 않으면서 M에 최대한 가까운 카드 3장의 합을 구하는 문제입니다."
 publishedAt: 2019-08-22T19:24:00.000Z
 type: article
+category: algorithm
 tags: ["algorithm","baekjoon","brute-force"]
 featured: false
 draft: false

@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+import { getTopic, type TopicId } from '../data/topics';
+import { getLang, localePath } from '../i18n';
+
+export interface Props {
+  topicId: TopicId;
+  link?: boolean;
+}
+
+const { topicId, link = false } = Astro.props;
+const lang = getLang(Astro.url.pathname);
+const topic = getTopic(topicId, lang);
+const Tag = link ? 'a' : 'span';
+---
+
+<Tag
+  class="topic-badge"
+  href={link ? localePath(lang, `/topics/${topic.id}`) : undefined}
+  style={`--topic-color: ${topic.color}; --topic-tint: ${topic.tint}`}
+>
+  <Icon name={topic.id} size={13} />
+  {topic.label}
+</Tag>
+
+<style>
+  .topic-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--topic-tint);
+    color: var(--topic-color);
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+  }
+
+  a.topic-badge:hover {
+    text-decoration: underline;
+  }
+</style>

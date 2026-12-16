@@ -3,6 +3,7 @@ title: "[GIT] Push 정책 설정하기"
 description: "Jenkins 자동 빌드 환경에서 같은 버전으로 push할 때 발생하는 오류를 방지하기 위해 git pre-push 훅을 활용하는 방법을 알아봅니다."
 publishedAt: 2023-06-15T06:04:00.000Z
 type: article
+category: infra
 tags: ["git"]
 featured: false
 draft: false

@@ -3,6 +3,7 @@ title: "a태그의 target 속성을 전부 변경하기"
 description: "Nuxt.js에서 외부 링크가 새창으로 열리도록 설정된 부분을 페이지 전환으로 변경하는 방법을 알아봅니다. 링크 동작 방식을 조정하여 UX를 개선합니다."
 publishedAt: 2023-06-15T06:04:00.000Z
 type: article
+category: web
 tags: ["nuxt"]
 featured: false
 draft: false

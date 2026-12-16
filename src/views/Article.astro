@@ -1,0 +1,45 @@
+---
+import type { MarkdownHeading } from 'astro';
+import ProseLayout from '../layouts/ProseLayout.astro';
+import { getLang, localePath } from '../i18n';
+import { getArticlesByTopic, type ArticleEntry } from '../utils/content';
+import { articleJsonLd, getSeoDescription, getSeoTitle, getShareImage } from '../utils/seo';
+
+export interface Props {
+  article: ArticleEntry;
+  headings: MarkdownHeading[];
+  translated: boolean;
+}
+
+const { article, headings, translated } = Astro.props;
+const lang = getLang(Astro.url.pathname);
+
+// Neighbours within the same topic (list is newest first)
+const siblings = article.data.category ? await getArticlesByTopic(article.data.category, lang) : [];
+const index = siblings.findIndex(item => item.id === article.id);
+const toLink = (item?: ArticleEntry) =>
+  item && { href: localePath(lang, `/articles/${item.id}`), title: item.data.title };
+const previous = index >= 0 ? toLink(siblings[index + 1]) : undefined;
+const next = index > 0 ? toLink(siblings[index - 1]) : undefined;
+---
+
+<ProseLayout
+  title={article.data.title}
+  description={article.data.description}
+  seoTitle={getSeoTitle(article, lang)}
+  seoDescription={getSeoDescription(article)}
+  image={getShareImage(article)}
+  translated={translated}
+  jsonLd={articleJsonLd(article, lang, Astro.site!)}
+  publishedAt={article.data.publishedAt}
+  updatedAt={article.data.updatedAt}
+  tags={article.data.tags}
+  readingTime={article.data.readingTime}
+  type="article"
+  category={article.data.category}
+  previous={previous}
+  next={next}
+  headings={headings.map(h => ({ id: h.slug, text: h.text, level: h.depth }))}
+>
+  <slot />
+</ProseLayout>

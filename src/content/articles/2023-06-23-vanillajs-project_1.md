@@ -3,6 +3,7 @@ title: "[Vanilla JS] About Me 프로젝트 - SPA 구조 만들기"
 description: "바닐라 자바스크립트 프로젝트 시리즈의 첫 번째입니다. 순수 JavaScript로 동적인 웹 페이지를 구현하는 방법을 다룹니다."
 publishedAt: 2023-06-23T01:04:00.000Z
 type: article
+category: web
 tags: ["web","frontend"]
 featured: false
 draft: false

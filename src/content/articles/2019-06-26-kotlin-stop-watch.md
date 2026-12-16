@@ -3,6 +3,7 @@ title: "안드로이드 코틀린 개발하기 - StopWatch"
 description: "FloatingActioinButton을 사용하기 위해 design 라이브러리를 추가해야 합니다."
 publishedAt: 2019-06-26T11:16:00.000Z
 type: article
+category: app
 tags: ["android","kotlin"]
 featured: false
 draft: false

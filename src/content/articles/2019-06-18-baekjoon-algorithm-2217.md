@@ -3,6 +3,7 @@ title: "BOJ 2217[백준 2217]"
 description: "2. 각각의 로프는 들 수 있는 중량이 다르다."
 publishedAt: 2019-06-17T16:49:00.000Z
 type: article
+category: algorithm
 tags: ["algorithm","baekjoon","greedy"]
 featured: false
 draft: false

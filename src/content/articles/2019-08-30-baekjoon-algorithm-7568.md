@@ -3,6 +3,7 @@ title: "BOJ 7568[백준 7568]"
 description: "N명의 사람의 몸무게와 키가 주어졌을 때, 각 사람의 덩치 등수를 구하는 문제입니다."
 publishedAt: 2019-08-29T19:32:00.000Z
 type: article
+category: algorithm
 tags: ["algorithm","baekjoon","brute-force"]
 featured: false
 draft: false

@@ -3,6 +3,7 @@ title: "BOJ 2675[백준 2675]"
 description: "문자열 S와 반복될 수 R이 들어오면, 문자열 S의 각 문자를 R번 반복해서 출력시키면 됩니다."
 publishedAt: 2019-10-08T00:41:00.000Z
 type: article
+category: algorithm
 tags: ["algorithm","baekjoon","string-handling"]
 featured: false
 draft: false

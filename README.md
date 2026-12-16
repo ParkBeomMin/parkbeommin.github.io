@@ -49,6 +49,7 @@ npm run check
    description: '글 요약'
    publishedAt: 2026-10-01T09:00:00.000Z
    type: 'article'
+   category: 'web'  # 주제: web, infra, app, algorithm, blog 중 하나 (발행 글 필수)
    tags: ['태그1', '태그2']
    featured: false  # 홈페이지 featured로 표시할지 여부
    draft: false     # true면 프로덕션 빌드에서 제외
@@ -59,6 +60,21 @@ npm run check
 
    여기에 글 내용을 마크다운으로 작성하세요.
    ```
+
+### 영어판 추가 (선택)
+
+`src/content/articles-en/`에 **한국어 글과 같은 파일 이름**으로 번역본을 만들면 `/en/articles/...`에 발행됩니다.
+날짜, 주제, 태그, 커버는 한국어 글에서 가져오므로 `title`과 `description`만 적습니다.
+번역본이 없는 글은 영어 목록에서 빠집니다.
+
+```markdown
+---
+title: "English title"
+description: "English description"
+---
+```
+
+화면 문구는 `src/i18n/index.ts`, 주제 이름은 `src/data/topics.ts`에서 관리합니다.
 
 ### 이미지 붙여넣기
 
@@ -131,6 +147,7 @@ readingTime: 4
 | `publishedAt` | ✅ | 발행 날짜 (ISO 8601 형식) |
 | `updatedAt` | ❌ | 최종 수정 날짜 |
 | `type` | ✅ | 콘텐츠 타입 ('article', 'thought', 'book') |
+| `category` | ✅ (articles) | 주제 (`web`, `infra`, `app`, `algorithm`, `blog`). 목록은 `src/data/topics.ts`에서 관리하며, 발행 글에 없으면 빌드가 실패 |
 | `tags` | ❌ | 태그 배열 |
 | `featured` | ❌ | 홈페이지 featured 표시 여부 (articles만) |
 | `draft` | ❌ | 드래프트 여부 (true면 빌드에서 제외) |
@@ -140,10 +157,10 @@ readingTime: 4
 ## 🎨 사용자 정의
 
 ### About 페이지 수정
-`src/pages/about.astro` 파일을 편집하여 개인 소개를 추가하세요.
+`src/views/About.astro` 파일을 편집하여 개인 소개를 추가하세요.
 
 ### 작성자 소개 수정
-`src/components/AuthorIntro.astro` 파일을 편집하여 홈페이지의 작성자 소개를 변경하세요.
+블로그 이름은 `src/data/site.ts`, 소개 문구는 `src/i18n/index.ts`의 `siteDescription`에서 변경하세요.
 
 ### RSS 피드
 RSS 피드는 `/rss.xml` 경로에서 자동으로 생성됩니다.

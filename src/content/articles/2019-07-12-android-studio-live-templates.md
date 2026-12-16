@@ -3,6 +3,7 @@ title: "[안드로이드 스튜디오] 시간 절약을 위한 라이브 템플�
 description: "안드로이드 스튜디오에서 제공하는 Live Templates 기능은 잘만 사용한다면 눈에 띄게 개발 속도를 향상시켜주고 개발 환경의 질이 향상될 수 있습니다."
 publishedAt: 2019-07-11T17:16:00.000Z
 type: article
+category: app
 tags: ["android-studio"]
 featured: false
 draft: false

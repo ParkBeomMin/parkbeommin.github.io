@@ -1,9 +1,13 @@
 ---
+import { getLang, useDictionary } from '../i18n';
+
 export interface Props {
   size?: 'sm' | 'md' | 'lg';
   orientation?: 'horizontal' | 'vertical';
 }
 
+const lang = getLang(Astro.url.pathname);
+const t = useDictionary(lang);
 const { size = 'md', orientation = 'horizontal' } = Astro.props;
 
 const sizeClasses = {
@@ -30,16 +34,16 @@ const orientationClass = orientation === 'vertical' ? 'social-links--vertical' :
   </a>
 
   <a
-    href="/rss.xml"
+    href={lang === 'en' ? '/en/rss.xml' : '/rss.xml'}
     class="social-link social-link--rss"
-    aria-label="RSS 피드"
+    aria-label={t.rss}
   >
     <svg class="social-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M4 11C4 15.4183 7.58172 19 12 19C16.4183 19 20 15.4183 20 11C20 6.58172 16.4183 3 12 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
       <path d="M4 4V7C4 13.6274 9.37258 19 16 19H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
       <circle cx="5" cy="17" r="1" fill="currentColor"/>
     </svg>
-    <span class="social-text">RSS 피드</span>
+    <span class="social-text">{t.rss}</span>
   </a>
 </div>
 
@@ -76,7 +80,7 @@ const orientationClass = orientation === 'vertical' ? 'social-links--vertical' :
   .social-link:hover,
   .social-link:focus {
     color: var(--color-accent);
-    background: rgba(99, 102, 241, 0.1);
+    background: rgba(36, 86, 214, 0.1);
   }
 
   .social-link:focus {

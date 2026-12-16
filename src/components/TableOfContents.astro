@@ -1,4 +1,8 @@
 ---
+import { getLang, useDictionary } from '../i18n';
+
+const t = useDictionary(getLang(Astro.url.pathname));
+
 export interface Props {
   headings: {
     id: string;
@@ -17,8 +21,8 @@ const tocHeadings = headings.filter(heading => heading.level >= 2 && heading.lev
   <>
     {/* 모바일용 details/summary */}
     <details class="toc-mobile">
-      <summary class="toc-summary">목차</summary>
-      <nav class="toc-nav" aria-label="목차">
+      <summary class="toc-summary">{t.toc}</summary>
+      <nav class="toc-nav" aria-label={t.toc}>
         <ul class="toc-list">
           {tocHeadings.map(heading => (
             <li class={`toc-item toc-level-${heading.level}`}>
@@ -32,9 +36,9 @@ const tocHeadings = headings.filter(heading => heading.level >= 2 && heading.lev
     </details>
 
     {/* 데스크탑용 sticky aside */}
-    <aside class="toc-desktop" aria-label="목차">
+    <aside class="toc-desktop" aria-label={t.toc}>
       <div class="toc-header">
-        <h2 class="toc-title">목차</h2>
+        <h2 class="toc-title">{t.toc}</h2>
       </div>
       <nav class="toc-nav">
         <ul class="toc-list">
@@ -90,7 +94,7 @@ const tocHeadings = headings.filter(heading => heading.level >= 2 && heading.lev
 
   .toc-summary:hover,
   .toc-summary:focus {
-    background: rgba(99, 102, 241, 0.05);
+    background: rgba(36, 86, 214, 0.05);
     color: var(--color-accent);
   }
 
@@ -159,7 +163,7 @@ const tocHeadings = headings.filter(heading => heading.level >= 2 && heading.lev
 
   .toc-link:hover,
   .toc-link:focus {
-    background: rgba(99, 102, 241, 0.1);
+    background: rgba(36, 86, 214, 0.1);
     color: var(--color-accent);
   }
 
@@ -170,17 +174,11 @@ const tocHeadings = headings.filter(heading => heading.level >= 2 && heading.lev
 
   /* 활성 링크 스타일 */
   .toc-link.active {
-    background: rgba(99, 102, 241, 0.1);
+    background: rgba(36, 86, 214, 0.1);
     color: var(--color-accent);
     font-weight: 500;
   }
 
-  /* 모바일 반응형 */
-  @media (max-width: 768px) {
-    .toc-mobile {
-      margin: 0 calc(-1 * var(--space-sm)) var(--space-xl);
-    }
-  }
 </style>
 
 <script>

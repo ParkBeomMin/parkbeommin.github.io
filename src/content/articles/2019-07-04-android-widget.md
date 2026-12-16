@@ -3,6 +3,7 @@ title: "[안드로이드] Widget 만들기"
 description: "안드로이드에서 위젯이라고 하면, TextView, EditText와 같은 위젯이 있고, 스마트폰 홈 스크린 화면에 표시되는 위젯이 있습니다."
 publishedAt: 2019-07-04T05:56:00.000Z
 type: article
+category: app
 tags: ["android"]
 featured: false
 draft: false

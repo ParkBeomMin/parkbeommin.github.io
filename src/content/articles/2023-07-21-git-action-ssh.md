@@ -3,6 +3,7 @@ title: "[DX] git actions로 ssh 접속하여 자동 배포 하기"
 description: "GitHub Actions에서 SSH를 활용한 배포 자동화 설정 방법을 알아봅니다. 안전한 SSH 키 관리와 배포 스크립트 작성법을 다룹니다."
 publishedAt: 2023-07-21T01:34:00.000Z
 type: article
+category: infra
 tags: ["dx","git","actions","ssh","ci/cd"]
 featured: false
 draft: false

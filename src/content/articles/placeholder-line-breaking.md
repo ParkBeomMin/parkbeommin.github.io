@@ -3,6 +3,7 @@ title: "Placeholder 줄바꿈 적용하기"
 description: "HTML placeholder 속성에서 줄바꿈을 구현하는 방법과 브라우저 호환성 이슈를 해결하는 다양한 방법들을 알아봅니다."
 publishedAt: 2023-08-24T13:15:00.000Z
 type: article
+category: web
 tags: ["html","placeholder","textarea","web"]
 featured: false
 draft: false

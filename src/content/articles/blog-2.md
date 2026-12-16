@@ -3,6 +3,7 @@ title: "블로그 개편기 EP.2"
 description: "블로그에 소소한 재미 요소를 추가했습니다. 스크롤 시 헤더 변화, 프로필 이미지 호버 효과, 메뉴 토글 애니메이션, 컴포넌트 분리 등 다양한 UX 개선 사항을 적용하며 개편을 진행합니다."
 publishedAt: 2023-08-11T02:19:00.000Z
 type: article
+category: blog
 tags: ["blog","nuxt","tailwindCSS"]
 featured: false
 draft: false

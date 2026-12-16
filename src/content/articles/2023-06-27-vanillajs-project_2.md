@@ -3,6 +3,7 @@ title: "[Vanilla JS] About Me 프로젝트 - 페이지 구성하기"
 description: "바닐라 자바스크립트로 About Me 페이지를 구현하는 프로젝트입니다. HTML, CSS, JavaScript만을 사용하여 개인 소개 페이지를 만들어봅니다."
 publishedAt: 2023-06-27T00:16:00.000Z
 type: article
+category: web
 tags: ["web","frontend"]
 featured: false
 draft: false
@@ -12,7 +13,7 @@ draft: false
 > About Me  
 > 친구들이 생각하는 나는 어떤 사람일까? 친구들의 마음이 모여 나의 새싹을 키워보세요!
 
-지난 [SPA 구조 만들기](https://parkbeommin.github.io/web/frontend/vanillajs-project_1/)에 이어서 프로젝트의 페이지 및 컴포넌트 구성에 대해 이야기해보겠습니다.
+지난 [SPA 구조 만들기](/articles/2023-06-23-vanillajs-project_1/)에 이어서 프로젝트의 페이지 및 컴포넌트 구성에 대해 이야기해보겠습니다.
 
 About Me 컨셉은 나의 새싹을 만들어 키우는 것입니다.  
 나의 새싹을 만들면, 색상 및 종류가 랜덤하게 정해지고 id가 부여됩니다.  

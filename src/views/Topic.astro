@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { SITE_NAME } from '../data/site';
+import { getLang, localePath, useDictionary } from '../i18n';
+import type { ArticleEntry } from '../utils/content';
+import type { Topic } from '../data/topics';
+
+export interface Props {
+  topic: Topic;
+  articles: ArticleEntry[];
+  translated: boolean;
+}
+
+
+const lang = getLang(Astro.url.pathname);
+const t = useDictionary(lang);
+const { topic, articles, translated } = Astro.props;
+---
+
+<BaseLayout title={`${topic.label} - ${SITE_NAME}`} description={topic.description} image={`/og/${topic.id}.png`} translated={translated}>
+  <div class="container">
+    <a href={localePath(lang, '/articles')} class="back-link">← {t.articles}</a>
+    <h1 class="page-title">{topic.label} <span class="count">{articles.length}</span></h1>
+    <p class="page-description">{topic.description}</p>
+
+    <div class="articles-grid">
+      {articles.map(article => <ArticleCard article={article} headingLevel="h2" showTopic={false} />)}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .container {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+    padding: var(--space-2xl) var(--space-md) var(--space-3xl);
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+    text-decoration: none;
+  }
+
+  .back-link:hover {
+    color: var(--color-accent);
+  }
+
+  .page-title {
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .count {
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+
+  .page-description {
+    margin-top: var(--space-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-lg);
+    margin-top: var(--space-xl);
+  }
+
+  @media (max-width: 960px) {
+    .articles-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .articles-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+  }
+</style>

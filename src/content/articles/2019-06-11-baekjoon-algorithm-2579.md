@@ -3,6 +3,7 @@ title: "BOJ 2579[백준 2579]"
 description: "이제 막 알고리즘 문제 풀기를 시작한지라.. 문제 유형 파악을 하기 위해 분류된 문제를 풀어보고 있습니다.."
 publishedAt: 2019-06-10T17:55:00.000Z
 type: article
+category: algorithm
 tags: ["algorithm","baekjoon","dynamic-programming"]
 featured: false
 draft: false

@@ -3,6 +3,7 @@ title: "[안드로이드] 테이블 레이아웃(TableLayout)"
 description: "우리는 안드로이드에서 대표적인 레이아웃인 LinearLayout, RelativeLayout, ConstrainLayout을 활용해서 다양한 화면을 만들 수 있습니다."
 publishedAt: 2019-08-17T03:19:00.000Z
 type: article
+category: app
 tags: ["android","boostcourse"]
 featured: false
 draft: false

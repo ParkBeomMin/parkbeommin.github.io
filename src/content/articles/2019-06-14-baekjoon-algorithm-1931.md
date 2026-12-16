@@ -3,6 +3,7 @@ title: "BOJ 1931[백준 1931]"
 description: "1. 각 회의 시작 시간과 끝나는 시간이 주어진다."
 publishedAt: 2019-06-13T18:00:00.000Z
 type: article
+category: algorithm
 tags: ["algorithm","baekjoon","greedy"]
 featured: false
 draft: false

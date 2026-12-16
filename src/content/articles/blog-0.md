@@ -3,6 +3,7 @@ title: "블로그 개편기 EP.0"
 description: "개발자에게 블로그는 불나방과 같습니다. 블로깅을 하다보면 블로그를 이전하는 많은 분들을 볼 수 있는데, 불편함, 꾸미고 싶은 욕구, 더 좋은 플랫폼의 등장 등이 주요 이유입니다."
 publishedAt: 2023-08-03T02:19:00.000Z
 type: article
+category: blog
 tags: ["blog","github","jekyll","nuxt"]
 featured: false
 draft: false

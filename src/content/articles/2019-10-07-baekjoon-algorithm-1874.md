@@ -3,6 +3,7 @@ title: "BOJ 1874[백준 1874]"
 description: "처음에 문제를 보고 뭔소린가 했습니다.."
 publishedAt: 2019-10-07T12:29:00.000Z
 type: article
+category: algorithm
 tags: ["algorithm","baekjoon","stack"]
 featured: false
 draft: false

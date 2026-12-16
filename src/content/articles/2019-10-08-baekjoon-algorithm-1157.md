@@ -3,6 +3,7 @@ title: "BOJ 1157[백준 1157]"
 description: "문자열이 주어졌을 때, 해당 문자열에서 가장 많이 쓰인 알파벳을 찾으면 됩니다."
 publishedAt: 2019-10-08T07:08:00.000Z
 type: article
+category: algorithm
 tags: ["algorithm","baekjoon","string-handling"]
 featured: false
 draft: false

@@ -3,6 +3,7 @@ title: "[안드로이드] 현재 시간 구하기, 시간 계산하기"
 description: "자바 언어에서 기본으로 제공하는 API Class인 System Class의 currentTimeMillis() 함수를 활용합니다."
 publishedAt: 2019-07-08T09:18:00.000Z
 type: article
+category: app
 tags: ["android"]
 featured: false
 draft: false

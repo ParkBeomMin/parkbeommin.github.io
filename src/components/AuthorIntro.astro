@@ -1,87 +1,95 @@
 ---
-// Author introduction component for homepage
+// Homepage intro with topic shortcuts
+import Icon from './Icon.astro';
+import { SITE_NAME } from '../data/site';
+import { getLang, localePath, useDictionary } from '../i18n';
+import { getTopicGroups } from '../utils/content';
+
+const lang = getLang(Astro.url.pathname);
+const t = useDictionary(lang);
+const groups = await getTopicGroups(lang);
 ---
 
 <section class="author-intro" aria-labelledby="author-title">
-  <div class="author-content">
-    <div class="author-info">
-      <h1 id="author-title" class="author-name">안녕하세요</h1>
-      <p class="author-description">
-        개발, 독서, 일상의 작은 통찰들을 기록하는 개인적인 공간입니다.
-      </p>
-      <p class="author-note">
-        <strong>참고:</strong> 이 소개글은 편집 가능한 플레이스홀더입니다.
-        실제 소개 내용으로 수정해주세요.
-      </p>
-    </div>
-  </div>
+  <h1 id="author-title" class="author-name">{SITE_NAME}</h1>
+  <p class="author-description">{t.siteDescription}</p>
+
+  <nav aria-label={t.topics}>
+    <ul class="topic-list">
+      {groups.map(({ topic, articles }) => (
+        <li>
+          <a href={localePath(lang, `/topics/${topic.id}`)} class="topic-chip" style={`--topic-color: ${topic.color}`}>
+            <span class="topic-icon"><Icon name={topic.id} size={16} /></span>
+            {topic.label}
+            <span class="topic-count" aria-label={t.postCount(articles.length)}>{articles.length}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
 </section>
 
 <style>
   .author-intro {
-    padding: var(--space-3xl) 0 var(--space-3xl) 0;
-    margin-bottom: var(--space-2xl);
-  }
-
-  .author-content {
-    max-width: var(--prose-max-width);
-  }
-
-  .author-info {
-    width: 100%;
+    padding: var(--space-3xl) 0 var(--space-2xl);
   }
 
   .author-name {
-    font-size: 3rem;
+    font-size: clamp(2rem, 5vw, 2.75rem);
     font-weight: 800;
-    line-height: 1.1;
-    margin-bottom: var(--space-lg);
-    color: var(--color-text-primary);
+    line-height: 1.2;
     letter-spacing: -0.03em;
   }
 
   .author-description {
-    font-size: 1.25rem;
-    line-height: 1.5;
+    max-width: 40rem;
+    margin-top: var(--space-md);
     color: var(--color-text-secondary);
-    margin-bottom: var(--space-lg);
-    max-width: 28em;
+    font-size: 1.06rem;
+    line-height: 1.75;
+    word-break: keep-all;
   }
 
-  .author-note {
-    font-size: 0.9rem;
+  .topic-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: var(--space-lg);
+    padding: 0;
+    list-style: none;
+  }
+
+  .topic-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    color: var(--color-text-primary);
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .topic-chip:hover {
+    border-color: var(--topic-color);
+  }
+
+  .topic-icon {
+    color: var(--topic-color);
+  }
+
+  .topic-count {
     color: var(--color-text-muted);
-    font-style: italic;
-    margin: 0;
+    font-variant-numeric: tabular-nums;
   }
 
-  /* Mobile responsive */
   @media (max-width: 768px) {
     .author-intro {
-      padding: var(--space-2xl) 0;
-      margin-bottom: var(--space-xl);
-    }
-
-    .author-name {
-      font-size: 2.25rem;
-    }
-
-    .author-description {
-      font-size: 1.125rem;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .author-intro {
-      padding: var(--space-xl) 0;
-    }
-
-    .author-name {
-      font-size: 1.875rem;
-    }
-
-    .author-description {
-      font-size: 1rem;
+      padding: var(--space-2xl) 0 var(--space-xl);
     }
   }
 </style>

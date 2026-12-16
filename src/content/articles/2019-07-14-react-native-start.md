@@ -3,6 +3,7 @@ title: "[React Native] React Native 알아보기"
 description: "안녕하세요."
 publishedAt: 2019-07-13T16:16:00.000Z
 type: article
+category: app
 tags: ["react-native"]
 featured: false
 draft: false

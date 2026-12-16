@@ -3,6 +3,7 @@ title: "BOJ 14912[백준 14912]"
 description: "1. 입력값의 갯수를 알려주지 않았기 때문에, 각 변수별로 나눠주는 작업을 한다."
 publishedAt: 2019-06-08T17:30:00.000Z
 type: article
+category: algorithm
 tags: ["algorithm","baekjoon"]
 featured: false
 draft: false

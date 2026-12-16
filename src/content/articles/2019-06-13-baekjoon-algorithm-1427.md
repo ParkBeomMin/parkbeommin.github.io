@@ -3,6 +3,7 @@ title: "BOJ 1427[백준 1427]"
 description: "- 숫자를 쪼개서 배열에 담은 후, 정렬한다."
 publishedAt: 2019-06-12T23:35:00.000Z
 type: article
+category: algorithm
 tags: ["algorithm","baekjoon","sorting"]
 featured: false
 draft: false

@@ -3,6 +3,7 @@ title: "[DX] 팀즈 WebHook으로 에러 알림받기"
 description: "Teams 웹훅 에러 해결 과정과 관련 이슈들을 정리합니다. 개발 환경에서 발생할 수 있는 웹훅 문제점들과 해결방법을 다룹니다."
 publishedAt: 2023-07-14T07:33:00.000Z
 type: article
+category: infra
 tags: ["dx","teams","webhook","error"]
 featured: false
 draft: false

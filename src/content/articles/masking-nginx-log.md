@@ -3,6 +3,7 @@ title: "masking-nginx-log"
 description: "map $request_uri $masked_uri {"
 publishedAt: 2025-10-24T09:18:02.000Z
 type: article
+category: infra
 tags: []
 featured: false
 draft: true

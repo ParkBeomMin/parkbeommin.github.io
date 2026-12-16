@@ -3,6 +3,7 @@ title: "BOJ 10610[백준 10610]"
 description: "1. N은 최대 10^5개의 숫자로 구성된다."
 publishedAt: 2019-06-26T06:34:00.000Z
 type: article
+category: algorithm
 tags: ["algorithm","baekjoon","greedy"]
 featured: false
 draft: false
