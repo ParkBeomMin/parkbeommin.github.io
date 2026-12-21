@@ -98,13 +98,6 @@ const canonicalURL = new URL(localePath(lang, path), Astro.site);
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
     />
 
-    <!-- Google AdSense -->
-    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7426857657290789"
-      crossorigin="anonymous">
-    </script>
-
     <!-- Vercount 방문자 통계 (Busuanzi 호환) -->
     <script
       defer
@@ -285,18 +278,6 @@ const canonicalURL = new URL(localePath(lang, path), Astro.site);
     line-height: 1.6;
   }
   
-  /* Keep auto-placed ads inside the content column */
-  .google-auto-placed,
-  .google-auto-placed ins.adsbygoogle {
-    max-width: 100%;
-  }
-
-  /* Google fixes wide ads at 1200px, so centre them in narrower columns */
-  .google-auto-placed ins.adsbygoogle > div {
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
   /* Skip link for accessibility */
   .skip-link {
     position: absolute;

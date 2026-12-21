@@ -271,13 +271,7 @@ npm run dev
 
 ## 📄 Google AdSense
 
-이 블로그는 origin/backup 브랜치에서 복원된 Google AdSense 통합을 사용합니다.
-
-### 복원된 설정
-- **전역 스크립트**: `src/layouts/BaseLayout.astro`의 head에 위치
-- **ads.txt 파일**: `public/ads.txt`에 위치
-- **Auto Ads 방식**: AdSense 콘솔에서 자동 광고 배치 제어
-- **비활성화 방법**: BaseLayout.astro에서 AdSense 스크립트 제거 및 ads.txt 파일 삭제
+이 블로그는 Google AdSense를 사용하지 않습니다. 페이지에 광고 스크립트와 `ads.txt`를 포함하지 않습니다.
 
 ## 📊 방문 통계 (Vercount)
 
